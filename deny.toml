@@ -39,9 +39,13 @@ yanked = "deny"
 # - RUSTSEC-2024-0429 (.cargo/audit.toml): added 2026-09-18. Review by
 #   2027-03-18 or the next Renovate PR touching `glib`, whichever comes
 #   first.
+# - RUSTSEC-2026-0620: added 2026-12-20. Review by 2027-06-20 or the next
+#   Renovate PR touching `curve25519-dalek`/`ed25519-zebra`/`x25519-dalek`/
+#   `iota-crypto`/`iota_stronghold`, whichever comes first.
 ignore = [
     { id = "RUSTSEC-2023-0071", reason = "rsa Marvin timing side-channel applies to RSA private-key decryption; system-faas-node-registry uses rsa only for RS256 JWT signature VERIFICATION with public keys (no private-key ops), so it is not exploitable here. No fixed rsa release is available yet." },
     { id = "RUSTSEC-2026-0387", reason = "crypto-bigint 0.5.5 timing side-channel, via iota_stronghold -> iota-crypto -> k256 -> elliptic-curve 0.13.8 (tachyon-ui's secret-storage dependency, not the headless core-host runtime path). elliptic-curve 0.13.8 pins crypto-bigint = \"^0.5\"; no release of elliptic-curve/k256/iota-crypto/iota_stronghold using the patched crypto-bigint 0.7.x line exists yet. The separate crypto-bigint 0.7.5 instance (system-faas-cert-manager's p256/ecdsa chain) is fixed directly by bumping to 0.7.6 and is not what this entry covers." },
+    { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 4.1.3 AVX-512 backend scalar-multiplication arithmetic bug, via tachyon-ui -> tauri-plugin-stronghold -> stronghold_engine -> iota-crypto 0.23.2 -> ed25519-zebra 4.2.0 / x25519-dalek 2.0.1 (desktop secret-storage stack, not the headless core-host runtime path). Per the advisory, the AVX-512 backend in 4.0.0-4.1.3 only compiles on nightly; this repo pins stable 1.99.1 (rust-toolchain.toml) so the vulnerable backend is never built here, and x-only multiplication (x25519-dalek) is explicitly unaffected. No patched release is reachable: the advisory marks all of 1.1.0-5.0.0 affected (only >=5.1.0 patched), ed25519-zebra 4.2.0 caps curve25519-dalek at >=4.0,<4.2, and iota-crypto 0.23.2 (latest) pins the 4.x line. The separate curve25519-dalek 5.1.0 instance (ed25519-dalek 3.0.0 chain) is patched and is not what this entry covers." },
 ]
 
 [licenses]
