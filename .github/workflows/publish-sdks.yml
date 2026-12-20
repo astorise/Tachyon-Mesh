@@ -225,7 +225,7 @@ jobs:
           submodules: recursive
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
 
       - name: Generate Rust SDK
         run: cargo package --manifest-path sdk/rust/Cargo.toml
@@ -334,7 +334,7 @@ jobs:
       - name: Install Go toolchain
         uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
         with:
-          go-version: "1.27.4"
+          go-version: "1.27.5"
 
       - name: Install wit-bindgen-go
         run: |
@@ -393,7 +393,7 @@ jobs:
           submodules: recursive
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
 
       - name: Generate Rust SDK
         run: cargo package --manifest-path sdk/rust/Cargo.toml
